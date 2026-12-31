@@ -111,7 +111,10 @@
       </div>
     </section>
     <div class="options">
-      <span id="caption">Moon tide</span>
+      <div class="scene-info">
+        <span id="caption">Moon tide</span>
+        <div><strong>Inputs</strong> <span id="inputs"></span></div>
+      </div>
       <div class="turn">
         <label for="yaw" title="Drag the scene or adjust the angle"><svg><use href="#spin"/></svg>Turn</label>
         <input type="range" id="yaw" min="-32" max="32" step="1" value="0" disabled>
@@ -121,7 +124,7 @@
       <label class="engine">Renderer<select id="engine" disabled><option value="cpu">CPU</option><option value="gpu">WebGPU</option></select></label>
     </div>
     <footer><span id="detail">Drag the jellyfish to change perspective and see parallax as it moves.</span>
-      <a href="https://github.com/HaileyStorm/SplatReel/tree/main/demo">How it works and credits<svg><use href="#arrow"/></svg></a>
+      <a id="recipe" href="https://github.com/HaileyStorm/SplatReel/blob/main/demo/README.md#moon-tide">Method and commands<svg><use href="#arrow"/></svg></a>
     </footer>
   </main>
 </body>

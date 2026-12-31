@@ -118,6 +118,10 @@ dl { display: grid; grid-template-columns: max-content 1fr; column-gap: 12px; ro
 dt, .options, footer, #inspector p { color: var(--muted) }
 dd { text-align: right; white-space: nowrap; font-weight: 540 }
 .options, footer { font-size: 13px; gap: 22px; justify-content: space-between; min-height: 56px; border-top: 1px solid var(--line) }
+.scene-info { min-width:0; padding:8px 0; line-height:1.5; text-wrap:pretty }
+#caption, .scene-info strong { color:var(--ink); font-weight:550 }
+.scene-info strong { margin-right:4px }
+.options .turn, .options .engine { flex:none }
 .options label, .turn { gap: 10px }
 .turn { margin-left: auto }
 .turn svg { width: 18px; height: 18px }
@@ -221,7 +225,7 @@ code { display: block; font: 13px/1.55 ui-monospace, monospace; margin: 8px 0; c
     #library { padding: 12px 0 16px }
     #library dl { font-size: 12px }
     #library dd { font-size: 14px }
-    #caption { flex: 0 0 100%; margin-top: 5px }
+    .scene-info { flex: 0 0 100%; padding:3px 0 6px }
     .options { row-gap: 3px; font-size: 13px }
     .engine, .turn label { font-size: 0; gap: 0 !important }
     #engine { max-width: 92px }

@@ -13,6 +13,14 @@ const names = {
     koi: "Three swimming koi among lily pads",
     portrait: "Three views of a single synthetic portrait",
 };
+const methods = {
+    moon: { profile:"Ordered", section:"moon-tide",
+        inputs:"Procedural 3D splats and a scripted camera. No video, images, models or guides." },
+    koi: { profile:"Ordered", section:"koi-pond",
+        inputs:"Procedural screen-space splats only. No video, images, camera, models or guides." },
+    portrait: { profile:"Best", section:"portrait",
+        inputs:"One synthetic video and GNM Lite. Depth from 729 tracked landmarks, head shape from the first frame. Default camera. No external mask, depth map or reference." },
+};
 const pad = n => String(n).padStart(2,"0");
 function time(seconds) {
     const t = Math.floor(seconds * 100 + 1e-7);
@@ -158,7 +166,7 @@ class Player {
         $("size").textContent = (bytes.byteLength / 1e6).toFixed(2) + " MB";
         $("ratio").textContent = (raw / bytes.byteLength).toFixed(2) + "×";
         $("stride").textContent = clip.options.stride;
-        $("caption").textContent = `${scenes[this.id].name} · ${clip.options.width} × ${clip.options.height} · ${this.rate} fps`;
+        $("caption").textContent = `${scenes[this.id].name} · ${clip.options.width} × ${clip.options.height} · ${this.rate} fps · ${methods[this.id].profile} compression`;
         $("controls").disabled = $("inspect-tab").disabled = $("engine").disabled = false;
         const limit = scenes[this.id].turn;
         $("yaw").min = -limit;
@@ -369,6 +377,8 @@ async function load(id, options = {}) {
     $("video").href = source + ".mp4";
     $("busy-label").textContent = "Opening " + scenes[id].name + "…";
     $("caption").textContent = scenes[id].name;
+    $("inputs").textContent = methods[id].inputs;
+    $("recipe").hash = methods[id].section;
     $("poster").hidden = $("busy").hidden = false;
     $("cpu").hidden = $("gpu").hidden = $("marker").hidden = true;
     $("cpu").setAttribute("aria-label",names[id]);
