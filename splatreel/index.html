@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Play, scrub and inspect animated Gaussian splats decoded from SplatReel files in your browser.">
+  <meta name="description" content="Change the 3D viewpoint while Moon tide plays, see parallax and inspect the Gaussian splats decoded from each SplatReel file.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'">
   <title>SplatReel · Player</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
@@ -120,7 +120,7 @@
       </div>
       <label class="engine">Renderer<select id="engine" disabled><option value="cpu">CPU</option><option value="gpu">WebGPU</option></select></label>
     </div>
-    <footer><span id="detail">Showing Gaussian splats decoded from the selected file.</span>
+    <footer><span id="detail">Drag the jellyfish to change perspective and see parallax as it moves.</span>
       <a href="https://github.com/HaileyStorm/SplatReel/tree/main/demo">How it works and credits<svg><use href="#arrow"/></svg></a>
     </footer>
   </main>

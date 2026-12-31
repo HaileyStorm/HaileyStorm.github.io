@@ -342,8 +342,8 @@ function explain() {
     $("detail").textContent = mode === "depth" ? "Depth in the source view. Warm colors are near, blue is far."
         : mode === "centers" ? "Each dot marks one stored center in its recorded color."
         : id === "portrait" ? "Three angles of one fitted drawing from a synthetic video."
-        : id === "koi" ? "Screen-space splats blend in the order stored in the file."
-        : "Drag the jellyfish to turn the view. Switch to Centers to see each splat.";
+        : id === "koi" ? "Koi pond has a fixed viewpoint. Screen-space splats blend in file order."
+        : "Drag the jellyfish to change perspective and see parallax as it moves.";
 }
 
 function fallback(error) {
