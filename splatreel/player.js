@@ -44,6 +44,50 @@ class Painter {
 }
 
 let current, mode = "render", loop = true, inspecting = false;
+// One muted thumbnail, independent of the splat renderer and playback clock.
+// Keep the image visible until the first video frame can actually play.
+let preview, selected;
+function updatePreview() {
+    if (!selected || reduced.matches || document.hidden || inspecting || !selected.visible) {
+        preview?.pause();
+        if (preview && reduced.matches) preview.hidden = true;
+        return;
+    }
+    if (!preview) {
+        const video = preview = document.createElement("video");
+        video.muted = video.defaultMuted = video.loop = video.playsInline = true;
+        video.hidden = true;
+        video.setAttribute("aria-hidden","true");
+        video.onplaying = () => { if (!video.paused) video.hidden = false; };
+        video.onerror = () => { video.hidden = true; };
+        video.src = selected.button.dataset.preview;
+        selected.button.append(video);
+    }
+    preview.play().catch(() => {}); // Autoplay blocked. Leave the poster in place.
+}
+const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+        if (entry.target !== selected?.button) continue;
+        selected.visible = entry.isIntersecting;
+        updatePreview();
+    }
+});
+function selectPreview(button) {
+    if (selected?.button === button) return;
+    observer.disconnect();
+    if (preview) {
+        preview.pause();
+        preview.removeAttribute("src");
+        preview.load();
+        preview.remove();
+        preview = null;
+    }
+    selected = {button, visible:false};
+    observer.observe(button);
+}
+reduced.addEventListener("change",updatePreview);
+document.addEventListener("visibilitychange",updatePreview);
+
 let scheduled = false;
 function schedule() {
     if (scheduled) return;
@@ -313,7 +357,10 @@ async function load(id, options = {}) {
     const player = current = new Player(id);
     const source = "./assets/" + id;
     if (!options.keepMessage) message();
-    for (const button of all(".scenes button")) pressed(button,button.dataset.id === id);
+    for (const button of all(".scenes button")) {
+        pressed(button,button.dataset.id === id);
+        if (button.dataset.id === id) selectPreview(button);
+    }
     $("controls").disabled = $("inspect-tab").disabled = $("engine").disabled = true;
     $("yaw").disabled = $("reset").disabled = $("index").disabled = $("save").disabled = true;
     $("poster").src = source + ".webp";
@@ -361,6 +408,7 @@ function changeTab(inData) {
     $("stage").classList.toggle("inspect",inspecting);
     $("library").hidden = inspecting;
     $("inspector").hidden = !inspecting;
+    updatePreview();
     if (inspecting) {
         current.play(false);
         current.point = {index: Math.floor(current.clip.entry(Math.max(current.displayed,0)).count/2), panel:1};

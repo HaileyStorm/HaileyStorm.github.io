@@ -50,7 +50,9 @@ original procedural animations and a portrait fitted from synthetic video
 by Google LLC (GNM Team), Apache 2.0. The gallery includes changes and
 attribution in `assets/NOTICE.txt`, the source license in
 `assets/Apache-2.0.txt` and notices for the WebAssembly dependencies in
-`third-party.txt`. No original movie or audio is distributed.
+`third-party.txt`. The Portrait thumbnail plays an unmodified copy of
+the [synthetic source video](https://github.com/google/GNM/tree/aa3c1150a8b0ab75304cd8784a840accb5a47f0c/gnm/prediction/fitter/sample_data/video/set_02).
+The gallery contains no audio.
 
 ### Optional portrait fitting
 

@@ -3,7 +3,9 @@ SplatReel gallery
 Moon tide and Koi pond are original procedural splat animations. Their
 generators and rendering code are in https://github.com/HaileyStorm/SplatReel/tree/main/demo
 
-Portrait is a derivative of the synthetic video set_02.mp4 from Google GNM.
+Portrait is a derivative of Google GNM's synthetic set_02 video.
+The selected thumbnail plays portrait-source.mp4, an unchanged copy of
+the original video/set_02/clip_01.mp4.
 Credit: Google LLC (GNM Team), Apache License 2.0. See Apache-2.0.txt.
 https://github.com/google/GNM/blob/aa3c1150a8b0ab75304cd8784a840accb5a47f0c/gnm/prediction/fitter/sample_data/README.md
 
@@ -16,4 +18,4 @@ Fitting used GNM v4 Lite by GNM Tracker contributors, including derivatives
 of GNM Head v4 and GLR-Small by Google LLC, and YuNet by Shiqi Yu.
 https://huggingface.co/sayakaaiart/gnm-v4-lite/tree/5c626890145ff9773ec131a3516e336d206893e8
 
-The gallery contains no source video, audio, model files or model weights.
+The gallery contains no audio, model files or model weights.

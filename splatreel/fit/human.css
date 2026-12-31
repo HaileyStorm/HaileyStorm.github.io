@@ -13,6 +13,8 @@ header { min-height:68px; padding:10px 2%; border-bottom:1px solid var(--line); 
 .brand { text-decoration:none; color:var(--accent); font-weight:700; letter-spacing:-.9px; font-size:24px; gap:7px }
 .brand svg,.transport svg { fill:currentColor; stroke:none }
 .brand svg { width:31px; height:31px }
+.gallery { display:flex; align-items:center; justify-content:center; gap:7px; min-height:40px; padding:0 12px; border:1px solid #454953; border-radius:7px; color:var(--fg); text-decoration:none; font-size:14px; font-weight:550; white-space:nowrap }
+.gallery:hover { color:var(--accent); border-color:var(--accent) }
 h1 { font-size:16px; font-weight:550; border-left:1px solid var(--line); padding-left:24px; margin-right:auto }
 .privacy { color:var(--muted); font-size:13px; gap:5px }
 .privacy svg { width:15px }
@@ -93,16 +95,23 @@ progress { display:block; margin-top:9px; width:100%; height:6px; accent-color:v
     #dimensions { font-size:12px }
     .foot { text-align:left }
 }
-@media(max-width:500px) {
-    header { justify-content:space-between }
+@media(max-width:610px) {
     h1 { display:none }
+    .gallery { margin-right:auto }
+    .brand span { display:none }
+}
+@media(max-width:380px) {
+    header { padding:10px 8px; gap:7px }
+    .gallery, #save { padding:6px; gap:4px; font-size:13px }
+}
+@media(max-width:500px) {
     .bar { flex-direction:column; align-items:stretch }
     .tabs button { flex:1 }
     #dimensions { text-align:center }
     .stage[data-view=compare] { flex-direction:column; height:70dvh }
 }
 @media(pointer:coarse) {
-    button,input,select,.tabs button,.check,.text,.transport button,summary { min-height:44px }
+    button,input,select,.tabs button,.check,.text,.transport button,summary,.gallery { min-height:44px }
     .transport button { width:44px }
 }
 form { scrollbar-width:thin; scrollbar-color:#4d515d var(--panel) }
