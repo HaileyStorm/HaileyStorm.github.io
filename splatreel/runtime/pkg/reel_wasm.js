@@ -1168,19 +1168,20 @@ export class WspDecoder {
 if (Symbol.dispose) WspDecoder.prototype[Symbol.dispose] = WspDecoder.prototype.free;
 
 /**
- * Fit a single RGBA8 frame with optional x, y, sigma triples and a
- * registered reference. Pass empty arrays to omit either guide.
+ * Fit RGBA8 with optional x, y, sigma triples, a registered reference
+ * and a grayscale detail mask. Pass empty arrays for absent guides.
  * @param {number} width
  * @param {number} height
  * @param {Uint8Array | number[]} rgba
  * @param {Float32Array | number[]} landmarks
  * @param {Uint8Array | number[]} reference
+ * @param {Uint8Array | number[]} focus
  * @returns {Uint8Array}
  */
-export function fit_human(width, height, rgba, landmarks, reference) {
-    const val4 = +width;
-    const val5 = +height;
-    let ptr0, len0, ptr1, len1, ptr2, len2;
+export function fit_human(width, height, rgba, landmarks, reference, focus) {
+    const val5 = +width;
+    const val6 = +height;
+    let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3;
     try {
         ptr0 = passArray8ToWasm0(rgba, wasm.__wbindgen_malloc);
         len0 = WASM_VECTOR_LEN;
@@ -1188,19 +1189,22 @@ export function fit_human(width, height, rgba, landmarks, reference) {
         len1 = WASM_VECTOR_LEN;
         ptr2 = passArray8ToWasm0(reference, wasm.__wbindgen_malloc);
         len2 = WASM_VECTOR_LEN;
+        ptr3 = passArray8ToWasm0(focus, wasm.__wbindgen_malloc);
+        len3 = WASM_VECTOR_LEN;
     } catch (e) {
+        if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 1, 1); }
         if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
         if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 4, 4); }
         if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
         throw e;
     }
-    const ret = wasm.fit_human(val4, val5, ptr0, len0, ptr1, len1, ptr2, len2);
+    const ret = wasm.fit_human(val5, val6, ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3);
     if (ret[3]) {
         throw takeFromExternrefTable0(ret[2]);
     }
-    var v6 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+    var v7 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
     wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
-    return v6;
+    return v7;
 }
 
 /**
@@ -1236,6 +1240,53 @@ export function fit_portrait(width, height, rgba, head, lens) {
     var v6 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
     wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
     return v6;
+}
+
+/**
+ * Back-project fitted cells at optical-axis depth in millimetres.
+ * @param {number} width
+ * @param {number} height
+ * @param {Uint8Array | number[]} rgba
+ * @param {Uint16Array | number[]} depth
+ * @param {Float32Array | number[]} lens
+ * @param {Float32Array | number[]} landmarks
+ * @param {Uint8Array | number[]} reference
+ * @param {Uint8Array | number[]} focus
+ * @returns {Uint8Array}
+ */
+export function fit_scene(width, height, rgba, depth, lens, landmarks, reference, focus) {
+    const val7 = +width;
+    const val8 = +height;
+    let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4, ptr5, len5;
+    try {
+        ptr0 = passArray8ToWasm0(rgba, wasm.__wbindgen_malloc);
+        len0 = WASM_VECTOR_LEN;
+        ptr1 = passArray16ToWasm0(depth, wasm.__wbindgen_malloc);
+        len1 = WASM_VECTOR_LEN;
+        ptr2 = passArrayF32ToWasm0(lens, wasm.__wbindgen_malloc);
+        len2 = WASM_VECTOR_LEN;
+        ptr3 = passArrayF32ToWasm0(landmarks, wasm.__wbindgen_malloc);
+        len3 = WASM_VECTOR_LEN;
+        ptr4 = passArray8ToWasm0(reference, wasm.__wbindgen_malloc);
+        len4 = WASM_VECTOR_LEN;
+        ptr5 = passArray8ToWasm0(focus, wasm.__wbindgen_malloc);
+        len5 = WASM_VECTOR_LEN;
+    } catch (e) {
+        if (ptr5) { wasm.__wbindgen_free(ptr5, len5 * 1, 1); }
+        if (ptr4) { wasm.__wbindgen_free(ptr4, len4 * 1, 1); }
+        if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 4, 4); }
+        if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 4, 4); }
+        if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 2, 2); }
+        if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+        throw e;
+    }
+    const ret = wasm.fit_scene(val7, val8, ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4, ptr5, len5);
+    if (ret[3]) {
+        throw takeFromExternrefTable0(ret[2]);
+    }
+    var v9 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+    wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+    return v9;
 }
 
 /**
@@ -1365,6 +1416,14 @@ function getStringFromWasm0(ptr, len) {
     return decodeText(getUint8ArrayMemory0().subarray(ptr, ptr + len));
 }
 
+let cachedUint16ArrayMemory0 = null;
+function getUint16ArrayMemory0() {
+    if (cachedUint16ArrayMemory0 === null || cachedUint16ArrayMemory0.byteLength === 0) {
+        cachedUint16ArrayMemory0 = new Uint16Array(wasm.memory.buffer);
+    }
+    return cachedUint16ArrayMemory0;
+}
+
 let cachedUint32ArrayMemory0 = null;
 function getUint32ArrayMemory0() {
     if (cachedUint32ArrayMemory0 === null || cachedUint32ArrayMemory0.byteLength === 0) {
@@ -1379,6 +1438,13 @@ function getUint8ArrayMemory0() {
         cachedUint8ArrayMemory0 = new Uint8Array(wasm.memory.buffer);
     }
     return cachedUint8ArrayMemory0;
+}
+
+function passArray16ToWasm0(arg, malloc) {
+    const ptr = malloc(arg.length * 2, 2) >>> 0;
+    getUint16ArrayMemory0().set(arg, ptr / 2);
+    WASM_VECTOR_LEN = arg.length;
+    return ptr;
 }
 
 function passArray32ToWasm0(arg, malloc) {
@@ -1430,6 +1496,7 @@ function __wbg_finalize_init(instance, module) {
     wasm = instance.exports;
     wasmModule = module;
     cachedFloat32ArrayMemory0 = null;
+    cachedUint16ArrayMemory0 = null;
     cachedUint32ArrayMemory0 = null;
     cachedUint8ArrayMemory0 = null;
     wasm.__wbindgen_start();

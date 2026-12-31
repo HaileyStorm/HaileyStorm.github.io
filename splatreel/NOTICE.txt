@@ -64,6 +64,18 @@ includes no model weights. [ONNX Runtime](https://github.com/microsoft/onnxrunti
 [OpenCV](https://github.com/opencv/opencv) (Apache-2.0) are optional runtime
 dependencies of the fitting tools.
 
+### Subject and depth guides
+
+The optional [guide adapters](docs/guides.md) use Meta's
+[EdgeTAM](https://huggingface.co/facebook/EdgeTAM), the
+[Transformers conversion](https://huggingface.co/yonigozlan/EdgeTAM-hf),
+[video ONNX exports](https://huggingface.co/jax-image-tools/edgetam-video-onnx)
+and the [Depth Anything V2 Small ONNX export](https://huggingface.co/onnx-community/depth-anything-v2-small).
+The comparison uses Meta's [SAM 2.1 Tiny](https://huggingface.co/facebook/sam2.1-hiera-tiny).
+These checkpoints are labeled Apache 2.0 by their publishers and are
+obtained separately. The static fitter includes ONNX Runtime Web 1.31.1
+with its license and third-party notices under `runtime/ort/`.
+
 ### Zstandard BSD 3-Clause License
 
 > BSD License
