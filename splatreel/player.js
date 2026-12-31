@@ -6,6 +6,17 @@ const $ = id => document.getElementById(id);
 const all = query => document.querySelectorAll(query);
 const pressed = (button, active) => button.setAttribute("aria-pressed", String(active));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const turnBar = document.querySelector(".turn");
+const compactPlayer = matchMedia("(max-width: 830px), (max-width: 990px) and (max-height: 500px)");
+// Move the original controls so keyboard order follows the visible layout.
+function placeTurnBar() {
+    const focus = document.activeElement;
+    if (compactPlayer.matches) $("theater").append(turnBar);
+    else document.querySelector(".engine").before(turnBar);
+    if (turnBar.contains(focus)) focus.focus({preventScroll:true});
+}
+compactPlayer.addEventListener("change", placeTurnBar);
+placeTurnBar();
 const cores = navigator.hardwareConcurrency || 2;
 const surface = $("cpu").getContext("2d", {alpha: false});
 const names = {
@@ -173,7 +184,6 @@ class Player {
         $("yaw").max = limit;
         $("yaw").value = this.turn;
         $("yaw").disabled = !limit;
-        document.querySelector(".turn").hidden = !limit;
         $("stage").classList.toggle("turnable",!!limit);
         this.updateTurn();
         this.position();
@@ -371,6 +381,7 @@ async function load(id, options = {}) {
     }
     $("controls").disabled = $("inspect-tab").disabled = $("engine").disabled = true;
     $("yaw").disabled = $("reset").disabled = $("index").disabled = $("save").disabled = true;
+    turnBar.hidden = !scenes[id].turn;
     $("poster").src = source + ".webp";
     $("poster").alt = names[id];
     $("file").href = source + ".sreel";

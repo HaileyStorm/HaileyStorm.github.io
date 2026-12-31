@@ -47,7 +47,7 @@ nav [aria-pressed=true]::after { content: ""; height: 2px; border-radius: 2px; b
 .links svg, .text svg { width: 18px; height: 18px }
 .fit { font-weight:520; color:#d2d6dc }
 .fit svg, .github svg, footer svg { width: 16px; height: 16px }
-#theater { margin-top: 16px; border-bottom: 1px solid var(--line) }
+#theater { position: relative; margin-top: 16px; border-bottom: 1px solid var(--line) }
 #theater:fullscreen { display: flex; flex-direction: column; justify-content: center; padding: 0 var(--gap) 14px; background: #07090c }
 #theater:fullscreen #stage { width: min(100%, (100dvh - 128px) * 2); margin: auto; flex: none }
 #stage {
@@ -129,6 +129,18 @@ dd { text-align: right; white-space: nowrap; font-weight: 540 }
 #yaw { appearance: auto; width: clamp(112px, 13vw, 220px) }
 #degrees { min-width: 31px; text-align: right; color: var(--ink) }
 #reset { width: 36px }
+#theater .turn { flex: none; margin: 0; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line) }
+#theater .turn label { gap: 6px }
+#theater #yaw { flex: 1; min-width: 0; height: 44px }
+#theater #reset { width: 44px; height: 44px }
+#theater #degrees { min-width: 36px }
+/* Short landscape phones have room beside the image's upper edge. */
+@media (orientation: landscape) and (max-height: 650px) {
+    #theater .turn {
+        position: absolute; top: 8px; right: 8px; width: min(320px, 100% - 16px);
+        padding-left: 10px; border: 1px solid var(--line); border-radius: 8px; background: #0b0f15ed;
+    }
+}
 #engine { color: var(--ink) }
 #detail { text-wrap: pretty }
 footer { margin-bottom: 12px }
@@ -204,7 +216,6 @@ code { display: block; font: 13px/1.55 ui-monospace, monospace; margin: 8px 0; c
     .clock, .ordinal { border: 0; padding: 0; margin: 0 }
     #play { width: 50px; margin: 0 }
     #theater:fullscreen #stage { width: min(100%, (100dvh - 177px) * 2) }
-    .turn { margin-left: 0 }
     h1 { font-size: 21px; gap: 7px }
     h1 img { width: 27px; height: 27px }
     .mast, .links { gap: 14px }
@@ -229,11 +240,8 @@ code { display: block; font: 13px/1.55 ui-monospace, monospace; margin: 8px 0; c
     #library dd { font-size: 14px }
     .scene-info { flex: 0 0 100%; padding:3px 0 6px }
     .options { row-gap: 3px; font-size: 13px }
-    .engine, .turn label { font-size: 0; gap: 0 !important }
+    .engine { gap: 8px }
     #engine { max-width: 92px }
-    .turn[hidden] + .engine { font-size: 13px; gap: 8px !important }
-    .turn { gap: 7px }
-    #yaw { width: clamp(104px, 32vw, 150px) }
     #inspector { grid-template-columns: 1fr; gap: 14px }
     .values { border-left: 0; padding-left: 0 }
     .picker { display: flex; align-items: center; flex-wrap: wrap; column-gap: 12px }
