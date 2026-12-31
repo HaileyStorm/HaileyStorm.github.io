@@ -2,7 +2,7 @@
 // It picks the nearest center, independent of opacity and occlusion.
 const $ = id => document.getElementById(id);
 const formats = ["Literal", "Ordered", "Surface", "Harmonic", "Scan", "Repeat", "Runs",
-    "Motion", "Patch", "Vertex", "Regions", "Projected cells"];
+    "Motion", "Patch", "Vertex", "Regions", "Projected cells", "Projected tiles"];
 const number = n => Number(n.toPrecision(6)).toString();
 
 export function inspect(id, options, entry, records, turn, view, selected, click) {
