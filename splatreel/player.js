@@ -19,6 +19,7 @@ compactPlayer.addEventListener("change", placeTurnBar);
 placeTurnBar();
 const cores = navigator.hardwareConcurrency || 2;
 const surface = $("cpu").getContext("2d", {alpha: false});
+const engine = $("engine");
 const names = {
     moon: "Luminous jellyfish below a rippling surface",
     koi: "Three swimming koi among lily pads",
@@ -138,7 +139,9 @@ class Player {
         if (current !== this) { clip.close(); return; }
         this.bytes = bytes;
         let width = scaledWidth(this.id);
-        if ($("engine").value === "gpu") {
+        // Use the real stage as the capability check. A CPU selection or
+        // fallback skips WebGPU on later scene changes.
+        if (engine.value !== "cpu") {
             try {
                 const { createStage } = await import("./device.js");
                 if (current !== this) { clip.close(); return; }
@@ -178,7 +181,7 @@ class Player {
         $("ratio").textContent = (raw / bytes.byteLength).toFixed(2) + "×";
         $("stride").textContent = clip.options.stride;
         $("caption").textContent = `${scenes[this.id].name} · ${clip.options.width} × ${clip.options.height} · ${this.rate} fps · ${methods[this.id].profile} compression`;
-        $("controls").disabled = $("inspect-tab").disabled = $("engine").disabled = false;
+        $("controls").disabled = $("inspect-tab").disabled = engine.disabled = false;
         const limit = scenes[this.id].turn;
         $("yaw").min = -limit;
         $("yaw").max = limit;
@@ -335,6 +338,8 @@ class Player {
     }
 
     present(seq,{rgba,records}) {
+        // Resolve Auto only after a successful first draw.
+        if (!engine.value) engine.value = this.gpu ? "gpu" : "cpu";
         this.shown = seq;
         this.displayed = seq % this.clip.length;
         if (rgba) surface.putImageData(new ImageData(rgba,this.width,this.width/2),0,0);
@@ -365,8 +370,9 @@ function explain() {
 }
 
 function fallback(error) {
-    $("engine").value = "cpu";
-    message(`Playing on the CPU. WebGPU could not start. ${error.message}`);
+    // A missing adapter on first visit is a normal CPU start.
+    if (engine.value === "gpu") message(`Switched to CPU. WebGPU failed. ${error.message}`);
+    engine.value = "cpu";
 }
 
 async function load(id, options = {}) {
@@ -379,7 +385,7 @@ async function load(id, options = {}) {
         pressed(button,button.dataset.id === id);
         if (button.dataset.id === id) selectPreview(button);
     }
-    $("controls").disabled = $("inspect-tab").disabled = $("engine").disabled = true;
+    $("controls").disabled = $("inspect-tab").disabled = engine.disabled = true;
     $("yaw").disabled = $("reset").disabled = $("index").disabled = $("save").disabled = true;
     turnBar.hidden = !scenes[id].turn;
     $("poster").src = source + ".webp";
@@ -416,7 +422,7 @@ async function load(id, options = {}) {
 function switchRenderer() {
     const p = current;
     if (!p.clip) return;
-    const auto = p.playing;
+    const auto = p.playing || p.auto;
     p.play(false);
     load(p.id,{at:p.at % p.ticks,turn:p.turn,auto,keepMessage:true,bytes:p.bytes,point:p.point});
 }
@@ -456,10 +462,12 @@ $("save").onclick = () => {
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href),1000);
 };
-$("engine").onchange = () => { message(); switchRenderer(); };
+engine.onchange = () => { message(); switchRenderer(); };
 if (!navigator.gpu) {
-    $("engine").options[1].disabled = true;
-    $("engine").options[1].text = "WebGPU unavailable";
+    engine.value = "cpu";
+    const option = engine.querySelector('[value="gpu"]');
+    option.disabled = true;
+    option.text = "WebGPU unavailable";
 }
 $("play").onclick = () => current.play(!current.playing);
 $("next").onclick = () => current.step(1);

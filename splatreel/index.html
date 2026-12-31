@@ -9,7 +9,7 @@
   <title>SplatReel · Player</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./player.css?v=ae9cdb4214">
-  <script type="module" src="./player.js?v=14652f5a66"></script>
+  <script type="module" src="./player.js?v=566a785543"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -121,7 +121,11 @@
         <output for="yaw" id="degrees">0°</output>
         <button id="reset" title="Reset view" aria-label="Reset view" disabled><svg><use href="#reset-icon"/></svg></button>
       </div>
-      <label class="engine">Renderer<select id="engine" disabled><option value="cpu">CPU</option><option value="gpu">WebGPU</option></select></label>
+      <label class="engine">Renderer<select id="engine" disabled>
+        <option value="" disabled hidden selected>Auto</option>
+        <option value="cpu">CPU</option>
+        <option value="gpu">WebGPU</option>
+      </select></label>
     </div>
     <footer><span id="detail">Drag the jellyfish to change perspective and see parallax as it moves.</span>
       <a id="recipe" href="https://github.com/HaileyStorm/SplatReel/blob/main/demo/README.md#moon-tide">Method and commands<svg><use href="#arrow"/></svg></a>
